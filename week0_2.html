@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Topic 0 part 2 pre-work</title>
+<meta name="claude:search" content="Interactive pre-work page for one week of a first-year accounting for business module, built around a campus coffee stall. Concept cards, a worked example, a slider tool and quick questions with instant feedback. Topic: FA and MA in action: Maya's stall.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a market-stall awning stripe over a calm, card-based reading column. Tokens first. */
+:root{
+--bg:#F5F4F1;--surface:#FFFFFF;--ink:#231B16;--muted:#675B53;--line:#E2DCD4;
+--accent:#A8531C;--accent-ink:#FFFFFF;--accent-soft:#F6E7DB;
+--good:#1E7A4C;--good-soft:#DDF0E5;--bad:#B3362B;--bad-soft:#F9E1DE;--info:#2D5D8A;--info-soft:#E1ECF6;
+--shadow:0 1px 2px rgba(35,27,22,.08),0 4px 14px rgba(35,27,22,.06);
+--f-head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+--f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#171210;--surface:#211A17;--ink:#F2EAE3;--muted:#B0A298;--line:#3A302B;
+--accent:#E5894A;--accent-ink:#1A1109;--accent-soft:#3A2619;
+--good:#5CC38A;--good-soft:#17301F;--bad:#F2786C;--bad-soft:#3A1B18;--info:#7FB2E6;--info-soft:#17283A;
+--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#171210;--surface:#211A17;--ink:#F2EAE3;--muted:#B0A298;--line:#3A302B;
+--accent:#E5894A;--accent-ink:#1A1109;--accent-soft:#3A2619;
+--good:#5CC38A;--good-soft:#17301F;--bad:#F2786C;--bad-soft:#3A1B18;--info:#7FB2E6;--info-soft:#17283A;
+--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.awning{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 26px,var(--surface) 26px 52px)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{font:700 1.05rem var(--f-head);text-decoration:none;color:var(--ink);margin-right:auto}
+.brand small{font:500 .8rem var(--f-body);color:var(--muted);margin-left:8px}
+nav.links{display:flex;gap:6px;flex-wrap:wrap}
+nav.links a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}
+nav.links a:hover,nav.links a[aria-current]{background:var(--accent-soft);color:var(--accent)}
+main{padding-block:28px 64px;display:flex;flex-direction:column;gap:28px}
+.muted{color:var(--muted)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:600 .78rem var(--f-body);letter-spacing:.03em;text-transform:uppercase}
+.chip.good{background:var(--good-soft);color:var(--good)}.chip.info{background:var(--info-soft);color:var(--info)}.chip.bad{background:var(--bad-soft);color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.btn{border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 18px;border-radius:10px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:5px 12px;font-size:.88rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero{display:flex;flex-direction:column;gap:14px;max-width:46rem}
+.hero p{font-size:1.1rem;color:var(--muted)}
+.rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rhythm .card{padding:14px 16px}
+.rhythm b{font-family:var(--f-head);font-size:1.15rem;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wk{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s}
+.wk:hover{transform:translateY(-2px)}
+.wk .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wk h3{font-size:1.15rem}
+.wk .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.wk .acts a{font-size:.85rem;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec>header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec>header .t{margin-left:auto;color:var(--muted);font-size:.88rem}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.pick{border-color:var(--info);background:var(--info-soft)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:.96rem}
+.fb.good{background:var(--good-soft);color:var(--ink);border-left:4px solid var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--ink);border-left:4px solid var(--bad)}
+.fb.info{background:var(--info-soft);border-left:4px solid var(--info)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cards3 .card{display:flex;flex-direction:column;gap:8px}
+.cards3 .n{font:700 .8rem var(--f-head);color:var(--accent);letter-spacing:.08em}
+.steps{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{display:flex;gap:12px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.steps li .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.qcard{display:flex;flex-direction:column;gap:12px}
+.qcard .qh{display:flex;gap:10px;align-items:baseline}
+.qcard .qn{font:700 .85rem var(--f-head);color:var(--accent)}
+.numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numrow input{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;width:9rem;background:var(--surface);color:var(--ink)}
+.sortrow{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sortrow .it{flex:1 1 220px;min-width:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:5px 11px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface);font-size:.85rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sortrow.good{background:var(--good-soft)}.sortrow.bad{background:var(--bad-soft)}
+.score{font-weight:600;color:var(--muted)}
+.sliders{display:grid;gap:14px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.92rem}
+.sl input[type=range]{width:100%;accent-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.tile .v{font:700 1.5rem var(--f-head);font-variant-numeric:tabular-nums}
+.tile .l{font-size:.82rem;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;gap:4px}
+.bar .lab{display:flex;justify-content:space-between;font-size:.88rem;gap:8px}
+.bar .track{position:relative;height:16px;background:var(--bg);border-radius:6px;border:1px solid var(--line)}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.bar .fill.neg{background:var(--bad)}
+.bar .refl{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
+.reflab{font-size:.8rem;color:var(--muted)}
+.say{padding:10px 14px;border-radius:10px;background:var(--info-soft);border-left:4px solid var(--info);font-size:.95rem}
+svg.chart{width:100%;height:auto;display:block}
+svg.chart text{fill:var(--muted);font:12px var(--f-body)}
+svg.chart .ax{stroke:var(--line);stroke-width:1}
+.eq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.eq{grid-template-columns:1fr}}
+.eq ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.eq li{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--bg);font-variant-numeric:tabular-nums}
+.eq li.flash{background:var(--accent-soft)}
+.eq li.tot{font-weight:700;border-top:2px solid var(--ink);border-radius:0}
+.txs{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:84px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tl{display:grid;gap:10px}
+.tl .row{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start}
+@media(max-width:560px){.tl .row{grid-template-columns:1fr;gap:4px}}
+.tl .time{font:700 .95rem var(--f-head);color:var(--accent)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.pollgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.plist{margin:0;padding-left:1.1rem;display:grid;gap:4px}
+.ans{padding:10px 14px;background:var(--good-soft);border-left:4px solid var(--good);border-radius:10px;display:grid;gap:6px}
+.tcard{display:flex;flex-direction:column;gap:10px}
+.tcard .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tcard .opts .opt{cursor:default}
+.tcard .opt.right{border-color:var(--good);background:var(--good-soft)}
+.gl{width:100%;border-collapse:collapse}
+.gl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.gl td:first-child{font-weight:700;width:30%}
+.gl td:last-child{width:70px;text-align:right}
+.tblwrap{overflow-x:auto}
+.cmp{width:100%;min-width:560px;border-collapse:collapse}.cmp th,.cmp td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.cmp td:first-child{font-weight:700;width:16%}
+input[type=search]{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;width:100%;max-width:26rem;background:var(--surface);color:var(--ink)}
+/* presenter */
+#pres{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:auto}
+#pres .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:1100px;width:100%;margin:0 auto}
+#pres .lab{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#pres .sc{font-size:clamp(1rem,2.2vw,1.35rem);color:var(--muted)}
+#pres .q{font:700 clamp(1.4rem,3.6vw,2.4rem)/1.2 var(--f-head)}
+#pres .opts{gap:12px}
+#pres .opt{font-size:clamp(1.05rem,2.4vw,1.6rem);padding:16px 20px;cursor:default}
+#pres .opt .k{width:38px;height:38px;font-size:1.1rem}
+#pres .opt.right{border-color:var(--good);background:var(--good-soft)}
+#pres .fb{font-size:clamp(1rem,2vw,1.3rem)}
+#pres .ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;padding-top:14px}
+#pres .timer{font:700 2rem var(--f-head);font-variant-numeric:tabular-nums;min-width:5.5rem;text-align:center}
+#pres .timer.low{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="app"></div>
+<script>
+const MODE="week";
+const DATA={"weeks": [{"id": "t0b", "num": 0, "label": "Topic 0, part 2", "title": "FA and MA in action: Maya's stall", "short": "Start-up investment and pricing", "line": "See financial and management accounting applied to Maya's start-up and her pricing decision.", "teaser": "Part 3 comes next: Maya has a special catering order to decide on, and different people need different information.", "prework": {"minutes": 10, "hook": {"q": "Maya moves £6,000 of her own money into the stall's bank account. Has the stall made a sale?", "o": ["Yes, £6,000 has come in", "No, it is money from the owner, not a sale", "Yes, but only part of it", "It is a cost"], "a": 1, "reveal": "A sale is what the stall earns from customers. Maya's money is funding from the owner. It is the first thing the stall records, and it shows how financial accounting treats money in."}, "cards": [], "example": [{"h": "FA: record the start-up investment", "steps": ["Maya transfers **£6,000** from her personal account to the stall's bank account.", "The stall records **£6,000 more cash** (an asset): it has money in the bank to get started.", "It also records **£6,000 more owner's equity**: the contribution increases Maya's claim as owner.", "This is one transfer seen two ways. It is funding from Maya, not a sale, so there is **no revenue or profit** yet."]}, {"h": "MA: decide what to charge", "steps": ["Maya is considering a **£3** price. She estimates the beans, cup and lid for one Americano.", "She also asks how to allow for shared costs such as machine electricity and cleaning.", "Cost per cup is not the whole answer. She must also consider what students will pay, how many she can sell, and whether sales cover other costs such as the **campus trading fee**.", "The same supplier invoice serves both: recorded as a bill to pay (FA), and its prices used to judge the £3 (MA)."]}], "explorer": null, "quiz": [{"t": "mcq", "q": "Maya moves £6,000 from her own account into the stall's. How does the stall record it?", "o": ["Sales revenue of £6,000", "Cash up £6,000 and owner's equity up £6,000", "Profit up £6,000", "A £6,000 cost"], "a": 1, "why": "It is funding from the owner. Nothing has been sold, so there is no revenue or profit."}, {"t": "tf", "q": "Maya's £6,000 transfer creates £6,000 of sales revenue for the stall.", "a": false, "why": "Revenue comes from supplying goods or services to customers. The transfer is funding from the owner."}, {"t": "sort", "q": "Which kind of accounting is each of these?", "b": ["Financial accounting", "Management accounting"], "i": [["Recording the supplier's bill for cups and lids as an amount owed", 0], ["Using the prices on that bill to estimate the cost of one Americano", 1], ["Recording the £6,000 Maya put into the business", 0], ["Judging whether a £3 price covers costs and the campus fee", 1], ["Estimating next month's coffee-bean costs", 1], ["Showing where the stall stands at the end of the year to a lender", 0]], "why": "Recording a transaction for the statements is FA. Using information to plan or decide is MA."}, {"t": "mcq", "q": "Besides the cost per cup, what else must Maya consider before settling on a £3 price?", "o": ["What students will pay, how many she can sell, and whether sales cover other costs such as the trading fee", "Only the cost of the beans, the cup and the lid", "Only the price the neighbouring stall charges", "Nothing: once she knows the cost, the price is fixed"], "a": 0, "why": "Cost per cup is a starting point. Demand, volume and the other costs of running the stall matter too."}, {"t": "num", "q": "After the £6,000 investment, Maya pays £250 from the bank for cups and lids. How much cash does the stall have in the bank?", "a": 5750, "tol": 0.5, "pre": "£", "suf": "", "why": "£6,000 − £250 = £5,750. The stall now has less cash but holds £250 of cups and lids (stock)."}, {"t": "mcq", "q": "The same supplier invoice is used twice: once to record the bill, once to judge the £3 price. Which statement is right?", "o": ["Recording the bill is financial accounting and judging the price is management accounting", "Both uses are financial accounting", "Both uses are management accounting", "Only the first use needs the invoice"], "a": 0, "why": "One piece of information can feed both. Recording for the statements is FA. Using it to decide is MA."}], "bring": "Write short answers in your own words for the two questions below, then move on to part 3. Use the box for notes.", "compare": null, "written": [{"q": "**1. The start-up investment.** Explain why Maya's £6,000 transfer increases both business cash and equity but does not count as a coffee sale."}, {"q": "**2. Same record, two uses.** Maya (a) records the bill for cups and lids, then (b) uses the prices on that bill to decide whether £3 is a sensible price. Which use illustrates financial accounting and which management accounting? Explain the purpose of each."}], "intro": {"h": "Meet Maya and her stall", "p": "**Campus Coffee Stall** is a takeaway stall on campus run by Maya. She starts with one drink, an Americano, served in a disposable cup with a lid. Here is what has happened so far.", "events": ["Maya decides to open the stall. It is a **separate business** from Maya herself, with its own bank account.", "**Before selling any coffee**, Maya moves **£6,000 of her own money** from her personal bank account into the stall's bank account. This is the first transaction the stall records.", "She is thinking about charging **£3** for an Americano. She has not decided yet."], "note": "This page shows how accounting treats these events. Keep the £6,000 in mind: the first example shows how it is recorded."}}}], "glossary": []};
+const TUTOR=MODE==="tutor";
+const $=(s,e=document)=>e.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in (attrs||{})){const v=attrs[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,"");else e.setAttribute(k,v);}
+for(const kid of kids.flat(Infinity)){if(kid==null||kid===false)continue;e.append(kid.nodeType?kid:document.createTextNode(kid));}return e;}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const store={get(k,d){try{const v=localStorage.getItem("ccs:"+MODE+":"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem("ccs:"+MODE+":"+k,JSON.stringify(v));}catch(e){}}};
+const L="ABCDEF";
+/* ---------- formatting ---------- */
+const sgn=v=>v<0?"−":"";
+const FMT={
+money:v=>sgn(v)+"£"+Math.abs(v).toFixed(2),
+money0:v=>sgn(Math.round(v))+"£"+Math.abs(Math.round(v)).toLocaleString("en-GB"),
+money3:v=>"£"+v.toFixed(3),
+int:v=>Math.round(v).toLocaleString("en-GB"),
+pct1:v=>v.toFixed(1)+"%",
+x:v=>v.toFixed(2)
+};
+const fmt=(f,v)=>Number.isFinite(v)?(FMT[f]||FMT.int)(v):"No break-even";
+/* ---------- tiny expression parser (no eval) ---------- */
+const MATHF={"Math.ceil":Math.ceil,"Math.round":Math.round,"Math.floor":Math.floor,"Math.abs":Math.abs,"Math.max":Math.max,"Math.min":Math.min};
+function parseExpr(src){
+const re=/\s*(?:(\d+\.?\d*|\.\d+)|([A-Za-z_][A-Za-z0-9_.]*)|(&&|\|\||<=|>=|==|[-+*\/(),<>]))/y;const toks=[];let m;re.lastIndex=0;
+while(re.lastIndex<src.length&&(m=re.exec(src))){if(m[1]!==undefined)toks.push({t:"n",v:parseFloat(m[1])});else if(m[2]!==undefined)toks.push({t:"i",v:m[2]});else toks.push({t:"o",v:m[3]});}
+let p=0;const peek=()=>toks[p],next=()=>toks[p++];const isOp=v=>peek()&&peek().t==="o"&&peek().v===v;
+function or(){let l=and();while(isOp("||")){next();const r=and(),a=l;l=e=>a(e)||r(e);}return l;}
+function and(){let l=cmp();while(isOp("&&")){next();const r=cmp(),a=l;l=e=>a(e)&&r(e);}return l;}
+function cmp(){let l=add();while(peek()&&peek().t==="o"&&["<",">","<=",">=","=="].includes(peek().v)){const op=next().v,r=add(),a=l;l=e=>{const x=a(e),y=r(e);return op==="<"?x<y:op===">"?x>y:op==="<="?x<=y:op===">="?x>=y:Math.abs(x-y)<1e-9;};}return l;}
+function add(){let l=mul();while(isOp("+")||isOp("-")){const op=next().v,r=mul(),a=l;l=op==="+"?e=>a(e)+r(e):e=>a(e)-r(e);}return l;}
+function mul(){let l=un();while(isOp("*")||isOp("/")){const op=next().v,r=un(),a=l;l=op==="*"?e=>a(e)*r(e):e=>a(e)/r(e);}return l;}
+function un(){if(isOp("-")){next();const a=un();return e=>-a(e);}return prim();}
+function prim(){const t=next();if(!t)throw new Error("end");if(t.t==="n")return()=>t.v;
+if(t.t==="i"){if(isOp("(")){next();const args=[];if(!isOp(")")){args.push(or());while(isOp(",")){next();args.push(or());}}next();const fn=MATHF[t.v];return e=>fn(...args.map(a=>a(e)));}return e=>e[t.v];}
+if(t.v==="("){const e=or();next();return e;}throw new Error("bad");}
+return or();}
+/* ---------- progress ---------- */
+const WK=DATA.weeks;const byId=id=>WK.find(w=>w.id===id);
+function status(w){const s=store.get("s:"+w.id,null);return s;}
+/* ---------- question cards ---------- */
+function questionCard(q,i,onDone){
+let done=false;const fb=h("div",{role:"status","aria-live":"polite"});
+const card=h("div",{class:"card qcard"});
+const head=h("div",{class:"qh"},h("span",{class:"qn"},"Q"+(i+1)),h("div",{html:md(q.q)}));
+card.append(head);
+const finish=(ok,msg)=>{if(done)return;done=true;onDone(i,ok);};
+const show=(ok,text)=>{fb.replaceChildren(h("div",{class:"fb "+(ok?"good":"bad")},h("strong",{},ok?"Right. ":"Not quite. "),text));};
+if(q.t==="mcq"||q.t==="tf"){
+const labels=q.t==="tf"?["True","False"]:q.o;const correct=q.t==="tf"?(q.a?0:1):q.a;
+const btns=labels.map((t,j)=>h("button",{type:"button",class:"opt",onclick:()=>{if(done)return;btns.forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add("good");else if(k===j)b.classList.add("bad");});show(j===correct,q.why);finish(j===correct);}},h("span",{class:"k"},q.t==="tf"?(j?"F":"T"):L[j]),h("span",{},t)));
+card.append(h("div",{class:"opts"},btns),fb);
+}else if(q.t==="num"){
+let tries=0;const inp=h("input",{type:"text",inputmode:"decimal",id:"n"+i+Math.random().toString(36).slice(2,6),"aria-label":"Your answer"});
+const go=h("button",{type:"button",class:"btn small",onclick:check},"Check");
+inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+function check(){if(done)return;const raw=inp.value.replace(/[£,%\s]|cups|days|times/gi,"").replace("−","-");if(raw===""||isNaN(parseFloat(raw))){fb.replaceChildren(h("div",{class:"fb info"},"Type a number first."));return;}
+const v=parseFloat(raw);const ok=Math.abs(v-q.a)<=q.tol;tries++;
+if(ok){inp.disabled=go.disabled=true;show(true,q.why);finish(tries===1);}
+else if(tries>=2){inp.disabled=go.disabled=true;show(false,"The answer is "+(q.pre||"")+q.a+(q.suf||"")+". "+q.why);finish(false);}
+else fb.replaceChildren(h("div",{class:"fb bad"},"Not quite. Check the steps and try once more."));}
+card.append(h("div",{class:"numrow"},q.pre?h("span",{},q.pre):null,inp,q.suf?h("span",{},q.suf):null,go),fb);
+}else if(q.t==="sort"){
+const sel=q.i.map(()=>null);const rows=[];
+const chk=h("button",{type:"button",class:"btn small",disabled:true,onclick:check},"Check my answers");
+q.i.forEach(([t,c],r)=>{const seg=h("div",{class:"seg"});const bs=q.b.map((b,j)=>h("button",{type:"button","aria-pressed":"false",onclick:()=>{if(done)return;sel[r]=j;bs.forEach((x,k)=>x.setAttribute("aria-pressed",k===j?"true":"false"));chk.disabled=sel.some(s=>s===null);}},b));seg.append(...bs);
+const row=h("div",{class:"sortrow"},h("div",{class:"it"},t),seg);rows.push(row);});
+function check(){if(done)return;let n=0;rows.forEach((row,r)=>{const ok=sel[r]===q.i[r][1];if(ok)n++;row.classList.add(ok?"good":"bad");if(!ok)row.append(h("div",{class:"muted",style:"flex-basis:100%;font-size:.88rem"},"Answer: "+q.b[q.i[r][1]]));});
+chk.disabled=true;show(n===q.i.length,n+" of "+q.i.length+" correct. "+q.why);finish(n===q.i.length);}
+card.append(h("div",{},rows),chk,fb);}
+return card;}
+function quizBlock(w,touch){
+const qs=w.prework.quiz;const res={};const score=h("div",{class:"score",role:"status","aria-live":"polite"},"0 of "+qs.length+" answered");
+const wrap=h("div",{class:"sec"});
+const onDone=(i,ok)=>{res[i]=ok;const n=Object.keys(res).length,r=Object.values(res).filter(Boolean).length;
+score.textContent=n<qs.length?n+" of "+qs.length+" answered":"Finished: "+r+" of "+qs.length+" right first time";
+if(n===qs.length){store.set("score:"+w.id,{r,n});}touch("quiz",n/qs.length);};
+wrap.append(...qs.map((q,i)=>questionCard(q,i,onDone)),score);return wrap;}
+/* ---------- explorers ---------- */
+function compile(cfg){return{outs:cfg.outs.map(o=>parseExpr(o.e)),say:(cfg.say||[]).map(s=>parseExpr(s.if)),ref:cfg.ref?parseExpr(cfg.ref.e):null};}
+function sliders(cfg,env,update){return h("div",{class:"sliders"},cfg.inputs.map(inp=>{
+const out=h("span",{},fmt(inp.f,inp.v));const id="s"+inp.id+Math.random().toString(36).slice(2,6);
+const r=h("input",{type:"range",id,min:inp.min,max:inp.max,step:inp.step,value:inp.v});
+r.addEventListener("input",()=>{env[inp.id]=parseFloat(r.value);out.textContent=fmt(inp.f,env[inp.id]);update();});
+return h("div",{class:"sl"},h("label",{for:id},h("span",{},inp.l),out),r);}));}
+function explorer(w,touch){
+const cfg=w.prework.explorer;if(!cfg)return null;
+const box=h("div",{class:"card sec"});
+box.append(h("h3",{},cfg.title),h("p",{class:"muted"},cfg.intro));
+if(cfg.kind==="equation")return equation(cfg,box,touch);
+const env={};cfg.inputs.forEach(i=>env[i.id]=i.v);const C=compile(cfg);
+const dyn=h("div",{class:"sec"});
+function update(user){if(user!==false)touch("explore",1);dyn.replaceChildren();
+const vals=C.outs.map(f=>f(env));
+if(cfg.kind==="cvp")dyn.append(cvpChart(env));
+dyn.append(h("div",{class:"tiles"},cfg.outs.map((o,i)=>h("div",{class:"tile"},h("div",{class:"v"},fmt(o.f,vals[i])),h("div",{class:"l"},o.l)))));
+const barIdx=cfg.outs.map((o,i)=>o.bar?i:-1).filter(i=>i>=0);
+if(barIdx.length){const refv=C.ref?C.ref(env):null;const mx=Math.max(...barIdx.map(i=>Math.abs(vals[i])),refv||0,1)*1.08;
+const bars=h("div",{class:"bars"});
+barIdx.forEach(i=>{const v=vals[i];const track=h("div",{class:"track"},h("div",{class:"fill"+(v<0?" neg":""),style:"width:"+Math.min(100,Math.abs(v)/mx*100)+"%"}));
+if(refv!=null)track.append(h("div",{class:"refl",style:"left:"+(refv/mx*100)+"%"}));
+bars.append(h("div",{class:"bar"},h("div",{class:"lab"},h("span",{},cfg.outs[i].l),h("strong",{},fmt(cfg.outs[i].f,v))),track));});
+dyn.append(bars);if(refv!=null)dyn.append(h("div",{class:"reflab"},"Dashed line: "+cfg.ref.l));}
+(cfg.say||[]).forEach((s,i)=>{try{if(C.say[i](env))dyn.append(h("div",{class:"say"},s.t));}catch(e){}});
+if(cfg.note)dyn.append(h("p",{class:"muted"},cfg.note));}
+box.append(sliders(cfg,env,()=>update(true)),dyn);update(false);return box;}
+function cvpChart(env){
+const p=env.p,vc=env.vc,fc=env.fc,q=env.q;const be=Math.ceil(fc/(p-vc));
+const xmax=Math.max(q,Number.isFinite(be)?be:0)*1.25;const ymax=Math.max(p*xmax,fc+vc*xmax);
+const W=600,H=260,L0=56,R0=16,T0=14,B0=34;const X=x=>L0+x/xmax*(W-L0-R0),Y=y=>H-B0-y/ymax*(H-B0-T0);
+const s=[];
+for(let i=0;i<=4;i++){const yv=ymax*i/4,xv=xmax*i/4;s.push(`<line class="ax" x1="${L0}" x2="${W-R0}" y1="${Y(yv)}" y2="${Y(yv)}"/><text x="${L0-6}" y="${Y(yv)+4}" text-anchor="end">£${Math.round(yv).toLocaleString("en-GB")}</text><text x="${X(xv)}" y="${H-12}" text-anchor="middle">${Math.round(xv)}</text>`);}
+s.push(`<text x="${W/2}" y="${H-1}" text-anchor="middle">cups per month</text>`);
+s.push(`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(p*xmax)}" stroke="var(--good)" stroke-width="3" fill="none"/>`);
+s.push(`<line x1="${X(0)}" y1="${Y(fc)}" x2="${X(xmax)}" y2="${Y(fc+vc*xmax)}" stroke="var(--bad)" stroke-width="3" fill="none"/>`);
+s.push(`<line x1="${X(q)}" x2="${X(q)}" y1="${T0}" y2="${H-B0}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X(q)+4}" y="${T0+10}">forecast ${q}</text>`);
+if(Number.isFinite(be)&&be<=xmax)s.push(`<circle cx="${X(be)}" cy="${Y(be*p)}" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><text x="${X(be)-8}" y="${Y(be*p)-12}" text-anchor="end">break-even ${be}</text>`);
+s.push(`<text x="${X(xmax)-4}" y="${Y(p*xmax)+16}" text-anchor="end" style="fill:var(--good);font-weight:700">Revenue</text><text x="${X(xmax)-4}" y="${Y(fc+vc*xmax)-8}" text-anchor="end" style="fill:var(--bad);font-weight:700">Total cost</text>`);
+const svg=h("div",{html:`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Break-even chart: revenue and total cost lines cross at ${Number.isFinite(be)?be:"no"} cups">${s.join("")}</svg>`});return svg;}
+function equation(cfg,box,touch){
+const acc={cash:0,stock:0,recv:0,equip:0,pay:0,loan:0,equity:0};
+const NAMES=[["cash","Cash"],["stock","Stock"],["recv","Customer debts (receivables)"],["equip","Equipment"]],LN=[["pay","Supplier payable"],["loan","Bank loan"],["equity","Owner's equity"]];
+const view=h("div",{class:"sec"});const log=h("ol",{class:"plist"});let flash={};let note="";
+const gbp=v=>sgn(v)+"£"+Math.abs(v).toLocaleString("en-GB");
+function draw(){const A=acc.cash+acc.stock+acc.recv+acc.equip,Q=acc.pay+acc.loan+acc.equity;
+const ul=(arr,tot,tl)=>h("ul",{},arr.map(([k,n])=>h("li",{class:flash[k]?"flash":""},h("span",{},n),h("span",{},gbp(acc[k])))),h("li",{class:"tot"},h("span",{},tl),h("span",{},gbp(tot))));
+view.replaceChildren(h("div",{class:"eq"},h("div",{},h("h3",{},"Assets"),ul(NAMES,A,"Total assets")),h("div",{},h("h3",{},"Liabilities + equity"),ul(LN,Q,"Total"))),
+h("div",{class:"fb "+(A===Q?"good":"bad")},A===Q?"Balanced: assets "+gbp(A)+" = liabilities + equity "+gbp(Q):"Out of balance"),
+note?h("div",{class:"say"},note):null,log.children.length?h("div",{},h("strong",{},"Your transactions"),log):null);}
+const txs=h("div",{class:"txs"},cfg.tx.map(t=>h("button",{type:"button",class:"btn ghost small",onclick:()=>{flash={};for(const k in t.d){acc[k]+=t.d[k];flash[k]=1;}note=t.n||"";log.append(h("li",{},t.l));touch("explore",1);draw();}},t.l)),h("button",{type:"button",class:"btn small",onclick:()=>{for(const k in acc)acc[k]=0;flash={};note="";log.replaceChildren();draw();}},"Reset"));
+box.append(txs,view);draw();return box;}
+/* ---------- week page (pre-work) ---------- */
+function section(title,mins,...kids){return h("section",{class:"sec"},h("header",{},h("h2",{},title),mins?h("span",{class:"t"},"about "+mins+" min"):null),...kids);}
+function preworkView(w){
+const P=w.prework;const prog={hook:0,example:P.example?0:1,explore:P.explorer?0:1,quiz:0,bring:0};
+const bar=h("i",{style:"width:0%"});const pb=h("div",{class:"prog","aria-hidden":"true"},bar);
+const touch=(k,v)=>{prog[k]=Math.max(prog[k],v);const t=(prog.hook+prog.example+prog.explore+prog.quiz+prog.bring)/5;bar.style.width=Math.round(t*100)+"%";
+const cur=store.get("s:"+w.id,{});if(t>=1&&!cur.done){cur.done=true;store.set("s:"+w.id,cur);}else if(t>0&&!cur.done){cur.started=true;store.set("s:"+w.id,cur);}};
+const out=[];
+if(P.intro)out.push(section(P.intro.h,1,h("div",{class:"card sec"},h("p",{html:md(P.intro.p)}),h("ol",{class:"steps"},P.intro.events.map((e,i)=>h("li",{},h("span",{class:"k"},i+1),h("span",{html:md(e)})))),P.intro.note?h("div",{class:"say",html:md(P.intro.note)}):null)));
+// hook
+const hfb=h("div",{role:"status","aria-live":"polite"});let hd=false;
+const hbtns=P.hook.o.map((t,j)=>h("button",{type:"button",class:"opt",onclick:()=>{if(hd)return;hd=true;hbtns.forEach((b,k)=>{b.disabled=true;if(k===P.hook.a)b.classList.add("good");else if(k===j)b.classList.add("pick");});
+hfb.replaceChildren(h("div",{class:"fb "+(j===P.hook.a?"good":"info")},h("strong",{},j===P.hook.a?"Good instinct. ":"Interesting. "),P.hook.reveal));touch("hook",1);}},h("span",{class:"k"},L[j]),h("span",{},t)));
+out.push(section("Warm-up",1,h("div",{class:"card qcard"},h("p",{html:"<strong>"+esc(P.hook.q)+"</strong>"}),h("div",{class:"opts"},hbtns),hfb)));
+// cards
+if(P.cards&&P.cards.length)out.push(section("Learn it",3,h("div",{class:"cards3"},P.cards.map((c,i)=>h("div",{class:"card"},h("span",{class:"n"},"IDEA "+(i+1)),h("h3",{},c.h),h("p",{},c.b))))));
+if(P.compare){out.push(section("Compare the two",3,h("div",{class:"card tblwrap"},h("table",{class:"cmp"},h("thead",{},h("tr",{},P.compare.cols.map(c=>h("th",{},c)))),h("tbody",{},P.compare.rows.map(r=>h("tr",{},r.map(c=>h("td",{},c))))))),P.compare.after?h("div",{class:"say",html:md(P.compare.after)}):null));}
+if(P.users){out.push(section(P.users.h,2,h("div",{class:"card sec"},h("p",{html:md(P.users.p)})),h("div",{class:"card tblwrap"},h("table",{class:"cmp"},h("thead",{},h("tr",{},P.users.cols.map(c=>h("th",{},c)))),h("tbody",{},P.users.rows.map(r=>h("tr",{},r.map(c=>h("td",{},c))))))),P.users.after?h("div",{class:"say",html:md(P.users.after)}):null));}
+// example
+const exs=P.example?(Array.isArray(P.example)?P.example:[P.example]):[];const totalSteps=exs.reduce((n,x)=>n+x.steps.length,0);let shownAll=0;
+const exCards=exs.map(ex=>{const ul=h("ol",{class:"steps"});let shown=0;const more=h("button",{type:"button",class:"btn small"},"");
+function add(){const s=ex.steps[shown];ul.append(h("li",{},h("span",{class:"k"},shown+1),h("span",{html:md(s)})));shown++;shownAll++;more.textContent=shown<ex.steps.length?"Next step":"All steps shown";more.disabled=shown>=ex.steps.length;touch("example",shownAll/totalSteps);}
+more.addEventListener("click",add);add();return h("div",{class:"card sec"},h("h3",{},ex.h),ul,h("div",{},more));});
+if(exs.length)out.push(section("See it work",exs.length>1?4:2,...exCards));
+const ex=explorer(w,touch);if(ex)out.push(section("Play with it",3,ex));
+out.push(section("Check yourself",6,quizBlock(w,touch)));
+const ta=h("textarea",{id:"bring-"+w.id,"aria-label":"Note for class",placeholder:"Type a note or a question for class (kept in this browser only)"});ta.value=store.get("bring:"+w.id,"");
+ta.addEventListener("input",()=>{store.set("bring:"+w.id,ta.value);touch("bring",ta.value.trim()?1:0);});if(ta.value.trim())touch("bring",1);
+out.push(section("Bring to class",1,h("div",{class:"card sec"},h("p",{},P.bring),P.written?h("ol",{class:"plist"},P.written.map(q=>h("li",{html:md(q.q.replace(/^\*\*\d\. /,"**"))}))):null,TUTOR&&P.written?h("div",{class:"ans"},h("strong",{},"Model answers (tutor view only)"),P.written.map((q,i)=>h("p",{},h("strong",{},(i+1)+". "),q.ans))):null,ta,h("div",{class:"say"},h("strong",{},"In class: "),w.teaser))));
+return{bar:pb,nodes:out};}
+/* ---------- tutor views ---------- */
+function plainPoll(w,p,i){return w.label+" poll "+(i+1)+" ("+p.w+")\n"+p.q+"\n"+p.o.map((t,j)=>L[j]+") "+t).join("\n");}
+function plainQ(q,i){return "Q"+(i+1)+" ["+q.k+", "+q.m+" min]\n"+q.s+"\n"+q.q+(q.o?"\n"+q.o.map((t,j)=>L[j]+") "+t).join("\n"):"");}
+async function copyText(t,btn,area){const old=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent="Copied";}catch(e){btn.textContent="Select and copy below";area.value=t;area.hidden=false;area.select();}setTimeout(()=>btn.textContent=old,1800);}
+function copyBtn(getText,label){const area=h("textarea",{hidden:true,"aria-label":"Text to copy"});const b=h("button",{type:"button",class:"btn ghost small",onclick:()=>copyText(getText(),b,area)},label||"Copy text");return h("span",{style:"display:contents"},b,area);}
+function present(items,start){
+let i=start||0,shown=false,tid=null,left=0;
+const root=h("div",{id:"pres",role:"dialog","aria-modal":"true","aria-label":"Presenter view",tabindex:"-1"});document.body.append(root);if(document.activeElement)document.activeElement.blur();root.focus();
+function stop(){if(tid){clearInterval(tid);tid=null;}}
+function close(){stop();root.remove();document.removeEventListener("keydown",key);}
+function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<items.length-1){i++;shown=false;draw(true);}else if(e.key==="ArrowLeft"&&i>0){i--;shown=false;draw(true);}else if(e.key===" "||e.key==="Enter"){if(e.target.tagName!=="BUTTON"){e.preventDefault();shown=!shown;draw();}}}
+document.addEventListener("keydown",key);
+function draw(reset){const it=items[i];if(reset){stop();left=(it.mins||0)*60;}
+const tm=h("div",{class:"timer"+(left<=30&&it.mins?" low":"")},it.mins?String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0"):"");
+const run=h("button",{type:"button",class:"btn ghost",onclick:()=>{if(tid){stop();run.textContent="Start timer";}else{tid=setInterval(()=>{left=Math.max(0,left-1);const m=Math.floor(left/60),s=left%60;tm.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");tm.classList.toggle("low",left<=30);if(left===0)stop();},1000);run.textContent="Pause";}}},tid?"Pause":"Start timer");
+root.replaceChildren(h("div",{class:"body"},
+h("div",{class:"lab"},h("span",{class:"chip"},it.label),h("span",{class:"muted"},(i+1)+" of "+items.length)),
+it.s?h("div",{class:"sc"},it.s):null,h("div",{class:"q"},it.q),
+it.o?h("div",{class:"opts"},it.o.map((t,j)=>h("div",{class:"opt"+(shown&&it.a===j?" right":"")},h("span",{class:"k"},L[j]),h("span",{},t)))):null,
+shown?h("div",{class:"fb good"},h("strong",{},"Answer. "),it.ans):null),
+h("div",{class:"ctl"},h("button",{type:"button",class:"btn ghost",disabled:i===0,onclick:()=>{i--;shown=false;draw(true);}},"Back"),
+h("button",{type:"button",class:"btn",onclick:()=>{shown=!shown;draw();}},shown?"Hide answer":"Show answer"),
+h("button",{type:"button",class:"btn ghost",disabled:i===items.length-1,onclick:()=>{i++;shown=false;draw(true);}},"Next"),
+it.mins?[tm,run]:null,h("button",{type:"button",class:"btn ghost",onclick:close},"Close (Esc)")));}
+draw(true);}
+function pollItems(w){return w.lecture.polls.map((p,i)=>({label:p.w,q:p.q,o:p.o,a:p.a,ans:(p.a!=null?"Answer: "+L[p.a]+". ":"Discussion. ")+p.why}));}
+function qItems(w){return w.seminar.qs.map((q,i)=>({label:"Q"+(i+1)+" · "+q.k,mins:q.m,s:q.s,q:q.q,o:q.o,a:q.a,ans:q.ans}));}
+function lectureView(w){
+const Lc=w.lecture;const out=[];
+out.push(h("div",{class:"card sec"},h("div",{class:"row",style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},h("span",{class:"chip"},"Lecture · 40 min"),h("h2",{},Lc.case)),
+Lc.opener?h("p",{},"Use these three polls as the first 5 minutes of Week 1. Topic 0 has no lecture of its own."):h("div",{class:"tl"},
+[["0–5","Recap",Lc.r+" (polls 1 and 2)"],["5–15","First look",Lc.c1+" Then poll 3."],["15–25","The update",Lc.c2+" Then poll 4."],["25–35","Interpret",Lc.c3],["35–40","Exit",Lc.x+" Then poll 5."]].map(r=>h("div",{class:"row"},h("div",{class:"time"},r[0]+" min"),h("div",{},h("strong",{},r[1]+". "),r[2]))))));
+const pg=h("div",{class:"pollgrid"},Lc.polls.map((p,i)=>h("div",{class:"card tcard"},h("div",{class:"row"},h("span",{class:"chip info"},"Poll "+(i+1)+" · "+p.w)),h("p",{},h("strong",{},p.q)),
+h("div",{class:"opts"},p.o.map((t,j)=>h("div",{class:"opt"+(p.a===j?" right":"")},h("span",{class:"k"},L[j]),h("span",{},t)))),
+h("div",{class:"fb "+(p.a!=null?"good":"info")},h("strong",{},p.a!=null?"Answer "+L[p.a]+". ":"Discussion poll. "),p.why),
+h("div",{class:"row"},h("button",{type:"button",class:"btn small",onclick:()=>present(pollItems(w),i)},"Present"),copyBtn(()=>plainPoll(w,p,i),"Copy")))));
+out.push(h("section",{class:"sec"},h("header",{style:"display:flex;gap:12px;align-items:center;flex-wrap:wrap"},h("h2",{},"Live polls"),h("button",{type:"button",class:"btn small",onclick:()=>present(pollItems(w),0)},"Present all"),copyBtn(()=>Lc.polls.map((p,i)=>plainPoll(w,p,i)).join("\n\n"),"Copy all for your polling tool")),pg));
+out.push(h("div",{class:"two"},
+Lc.timesaver?h("div",{class:"card"},h("h3",{},"Time-saver"),h("p",{},Lc.timesaver)):null,
+h("div",{class:"card"},h("h3",{},"Energiser"),h("p",{},Lc.energiser)),
+h("div",{class:"card"},h("h3",{},"Listen for"),h("ul",{class:"plist"},Lc.listen.map(t=>h("li",{},t)))),
+h("div",{class:"card"},h("h3",{},"Bridge to next session"),h("p",{},Lc.bridge))));
+return out;}
+function seminarView(w){
+const S=w.seminar;if(!S)return[h("div",{class:"card"},h("p",{},"Topic 0 has no seminar. It is a stand-alone pre-work introduction."))];
+const tot=S.qs.reduce((a,q)=>a+q.m,0);const out=[];
+out.push(h("div",{class:"card sec"},h("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},h("span",{class:"chip"},"Seminar · 40 min"),h("h2",{},"Six standalone questions")),
+h("p",{},"Suggested plan: 3 min set-up, about "+tot+" min on the questions (times shown on each), then a short debrief. Each question gives its own information, so a student who missed the lecture can still do it."),
+h("p",{class:"muted"},"Debrief: "+S.debrief),
+h("div",{style:"display:flex;gap:10px;flex-wrap:wrap"},h("button",{type:"button",class:"btn small",onclick:()=>present(qItems(w),0)},"Present all with timer"),copyBtn(()=>S.qs.map(plainQ).join("\n\n"),"Copy questions (no answers)"))));
+S.qs.forEach((q,i)=>{const ansBox=h("div",{class:"ans",hidden:true},h("div",{},h("strong",{},"Model answer. "),q.ans),q.pts?h("div",{},h("strong",{},"Look for: "),q.pts.join("; ")):null,q.trap?h("div",{},h("strong",{},"Common slip: "),q.trap):null);
+const tgl=h("button",{type:"button",class:"btn ghost small",onclick:()=>{ansBox.hidden=!ansBox.hidden;tgl.textContent=ansBox.hidden?"Show answer":"Hide answer";}},"Show answer");
+out.push(h("div",{class:"card tcard"},h("div",{class:"row"},h("span",{class:"chip"},"Q"+(i+1)),h("span",{class:"chip info"},q.k),h("span",{class:"muted"},q.m+" min")),
+h("p",{class:"muted"},q.s),h("p",{},h("strong",{},q.q)),
+q.o?h("div",{class:"opts"},q.o.map((t,j)=>h("div",{class:"opt"+(!ansBox.hidden&&q.a===j?" right":"")},h("span",{class:"k"},L[j]),h("span",{},t)))):null,ansBox,
+h("div",{class:"row"},tgl,h("button",{type:"button",class:"btn small",onclick:()=>present(qItems(w),i)},"Present"),copyBtn(()=>plainQ(q,i),"Copy"))));
+const og=out[out.length-1];const tg=tgl;tg.addEventListener("click",()=>{if(q.o&&q.a!=null)og.querySelectorAll(".opt").forEach((o,j)=>o.classList.toggle("right",!ansBox.hidden&&q.a===j));});});
+return out;}
+function reviewView(){const R=DATA.review;
+const list=a=>h("ul",{class:"plist"},a.map(t=>h("li",{},t)));
+return[h("div",{class:"hero"},h("h1",{},"Review of your plan"),h("p",{},"What to keep, what to fix before you teach, what this pack adds, and what you might still be missing.")),
+h("div",{class:"card sec"},h("h2",{},"Keep"),list(R.keep)),
+h("div",{class:"card sec"},h("h2",{},"Fix before you teach"),h("div",{class:"sec"},R.fix.map((f,i)=>h("div",{},h("h3",{},(i+1)+". "+f[0]),h("p",{},f[1]))))),
+h("div",{class:"card sec"},h("h2",{},"What this pack adds"),list(R.added)),
+h("div",{class:"card sec"},h("h2",{},"Possible gaps (not built)"),list(R.gaps))];}
+function glossaryView(){const q=h("input",{type:"search",id:"glq","aria-label":"Search terms",placeholder:"Search terms and formulas"});
+const tb=h("tbody");const rows=DATA.glossary.map(g=>({g,tr:h("tr",{},h("td",{},g[0]),h("td",{},g[1]),h("td",{},h("span",{class:"chip"},g[2])))}));rows.forEach(r=>tb.append(r.tr));
+q.addEventListener("input",()=>{const s=q.value.toLowerCase();rows.forEach(r=>r.tr.hidden=!(r.g[0]+" "+r.g[1]).toLowerCase().includes(s));});
+return[h("div",{class:"hero"},h("h1",{},"Terms and formulas"),h("p",{},"Keep this open while you work. The chip shows the week each idea first appears.")),q,h("div",{class:"card tblwrap"},h("table",{class:"gl"},tb))];}
+/* ---------- home ---------- */
+function homeView(){
+const done=WK.filter(w=>(status(w)||{}).done).length;
+const hero=h("div",{class:"hero"},h("span",{class:"chip"},TUTOR?"Tutor pack":"Accounting for Business"),h("h1",{},"Campus Coffee Stall"),
+h("p",{},TUTOR?"Lecture polls, six standalone seminar questions per week, and the pre-work your students see. Everything has answers.":"Maya runs a coffee stall. Each week you use real accounting numbers to help her decide something. Start with the pre-work, about 15 to 20 minutes."));
+const rh=h("div",{class:"rhythm"},[["Pre-work","15–20 min, here, before class"],["Lecture","40 min on campus. Decide, get new facts, decide again."],["Seminar","40 min. Short questions you can answer on your own."]].map(r=>h("div",{class:"card"},h("b",{},r[0]),h("span",{class:"muted"},r[1]))));
+const prog=TUTOR?null:h("div",{class:"sec"},h("div",{class:"prog"},h("i",{style:"width:"+Math.round(done/WK.length*100)+"%"})),h("span",{class:"muted"},done+" of "+WK.length+" pre-work sessions finished"));
+const grid=h("div",{class:"grid"},WK.map(w=>{const s=status(w)||{};const sc=store.get("score:"+w.id,null);
+const chip=s.done?h("span",{class:"chip good"},sc?"Done "+sc.r+"/"+sc.n:"Done"):s.started?h("span",{class:"chip info"},"Started"):h("span",{class:"chip"},w.label);
+const el=TUTOR?h("div",{class:"card wk"}):h("a",{class:"card wk",href:"#"+w.id});
+el.append(h("div",{class:"meta"},TUTOR?h("span",{class:"chip"},w.label):chip,h("span",{class:"muted"},"~"+w.prework.minutes+" min")),h("h3",{},w.title),h("p",{class:"muted"},w.short));
+if(TUTOR)el.append(h("div",{class:"acts"},h("a",{href:"#"+w.id},"Pre-work"),w.lecture?h("a",{href:"#"+w.id+"-lecture"},"Lecture"):null,w.seminar?h("a",{href:"#"+w.id+"-seminar"},"Seminar"):null));
+return el;}));
+return[hero,rh,prog,grid];}
+/* ---------- shell and routing ---------- */
+function shell(content,cur){
+const links=MODE==="week"?[]:[["home","Home"]];if(TUTOR)links.push(["review","Review"]);if(MODE!=="week")links.push(["glossary","Terms"]);
+return h("div",{},h("div",{class:"awning"}),h("header",{class:"top"},h("div",{class:"wrap"},h("a",{class:"brand",href:MODE==="week"?null:"#home"},"Campus Coffee Stall",h("small",{},TUTOR?"Tutor pack":"Pre-work")),h("nav",{class:"links","aria-label":"Main"},links.map(l=>h("a",{href:"#"+l[0],"aria-current":cur===l[0]?"page":null},l[1]))))),
+h("main",{class:"wrap"},content));}
+function weekHead(w,tab){
+const nav=TUTOR?h("div",{class:"tabs"},[["","Pre-work"],["-lecture","Lecture"],["-seminar","Seminar"]].filter(t=>t[0]===""||(t[0]==="-lecture"?w.lecture:w.seminar)).map(t=>h("a",{href:"#"+w.id+t[0],"aria-current":(tab||"")===t[0].slice(1)?"page":null},t[1]))):null;
+const i=WK.indexOf(w);
+return h("div",{class:"hero"},h("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},h("span",{class:"chip"},w.label),!tab||!TUTOR?h("span",{class:"muted"},"about "+w.prework.minutes+" minutes"):null),h("h1",{},w.title),h("p",{},w.line),nav);}
+function route(){
+if(MODE==="week"){const w=WK[0];const pv=preworkView(w);$("#app").replaceChildren(shell([weekHead(w),pv.bar,...pv.nodes],"w"));return;}
+const raw=(location.hash||"").replace("#","")||"home";const app=$("#app");let content,cur=raw;
+const m=raw.match(/^(t0[abc]|w\d+)(?:-(lecture|seminar))?$/);
+if(m&&byId(m[1])&&(TUTOR||!m[2])){const w=byId(m[1]);cur="w";
+if(m[2]==="lecture"&&w.lecture)content=[weekHead(w,"lecture"),...lectureView(w)];
+else if(m[2]==="seminar"&&w.seminar)content=[weekHead(w,"seminar"),...seminarView(w)];
+else{const pv=preworkView(w);const i=WK.indexOf(w);content=[weekHead(w),pv.bar,...pv.nodes,h("div",{style:"display:flex;gap:10px;flex-wrap:wrap"},h("a",{class:"btn ghost",href:"#home",style:"text-decoration:none"},"All sessions"),i<WK.length-1?h("a",{class:"btn",href:"#"+WK[i+1].id,style:"text-decoration:none"},"Next: "+WK[i+1].label):null)];}}
+else if(raw==="review"&&TUTOR)content=reviewView();
+else if(raw==="glossary")content=glossaryView();
+else{cur="home";content=homeView();}
+app.replaceChildren(shell(content,cur));window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);route();
+</script>
+
+</body></html>
